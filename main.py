@@ -11,10 +11,13 @@ import os
 
 ENTRY = "I rang. You hit snooze. We both know who the real villain is here."
 
+MAX_LEN = 100  # bounty gate: a single line, at most 100 characters
+
 
 def main() -> None:
-    text = ENTRY
-    assert 1 <= len(text) <= 100, f"entry must be 1-100 chars, got {len(text)}"
+    text = ENTRY.strip()
+    assert text, "entry must not be blank"
+    assert 1 <= len(text) <= MAX_LEN, f"entry must be 1-{MAX_LEN} chars, got {len(text)}"
     assert "\n" not in text, "entry must be a single line"
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
